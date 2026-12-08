@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OMR is a slip-aware navigation and recovery system for autonomous desert robots. Explore simulation results, demos, the paper, and presentation.">
+  <title>OMR | Slip-aware desert navigation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#" aria-label="OMR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>OMR</a>
+    <nav aria-label="Main navigation">
+      <a href="#results">Results</a><a href="#demos">Demos</a><a href="#method">Method</a><a href="#materials">Paper &amp; slides</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section aria-labelledby="title" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Khalifa University · Robotics research</p>
+        <h1 id="title">When the ground<br class="headline-break"> gives way.</h1>
+        <p class="lead"><strong>Slip-aware navigation and recovery for autonomous desert robots.</strong> OMR detects when actual traction diverges from the plan and checks how the robot can still reach its goal.</p>
+        <p class="byline">Ali Al-Behadili, Tasneem Ahmad, and Mohammed Alameri</p>
+        <div class="actions">
+          <a class="button primary" href="#materials">Read the paper <span aria-hidden="true"> →</span></a>
+          <a class="button secondary" href="#demos">Watch the demos <span aria-hidden="true"> →</span></a>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="assets/media/rover.webp" alt="Concept illustration of a wheeled rover on a sandy desert track" width="1672" height="941" fetchpriority="high">
+        <figcaption>Desert rover concept <span>Experiments in PyBullet</span></figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="results" class="section" aria-labelledby="result-title">
+    <div class="wrap">
+      <div class="section-heading"><p class="kicker">Simulation results</p><h2 id="result-title">How often did the rover get through?</h2></div>
+      <div class="highlights">
+        <article><strong>48<span>/51</span></strong><h3>Violation-free goals</h3><p>OMR-B on the withheld mission bank. Matched Reactive reached 47/51.</p></article>
+        <article><strong>30<span>/30</span></strong><h3>Concealed variants completed</h3><p>Seen and withheld banks combined. Matched Reactive reached 28/30.</p></article>
+        <article><strong>37.3<span>%</span></strong><h3>Shorter delivery time with memory</h3><p>Across three repeated worlds. The reduction was 9.4% with shared scouting time included.</p></article>
+      </div>
+      <div class="benchmark">
+        <div class="benchmark-head">
+          <div><h3>Matched navigation benchmark</h3><p>Violation-free goals out of 51 missions per bank</p></div>
+          <div class="switch" role="group" aria-label="Mission bank">
+            <button type="button" data-bank="1" aria-pressed="true">Withheld</button>
+            <button type="button" data-bank="0" aria-pressed="false">Seen</button>
+          </div>
+        </div>
+        <ul class="chart" aria-label="Highlighted benchmark comparison">
+          <li><span>OMR-B</span><div class="track"><div class="bar omr" style="width:94.12%"></div></div><strong>48 / 51</strong></li>
+          <li><span>Matched Reactive</span><div class="track"><div class="bar" style="width:92.16%"></div></div><strong>47 / 51</strong></li>
+          <li><span>Independent Nav2</span><div class="track"><div class="bar" style="width:78.43%"></div></div><strong>40 / 51</strong></li>
+        </ul>
+      </div>
+      <p class="caption" id="bank-note" aria-live="polite">On the withheld bank, OMR-B averaged 55.9 s with failures capped at 160 s, compared with 66.1 s for independent Nav2. Nav2 used less shaft work per violation-free goal (7.94 vs. 9.23 kJ).</p>
+      <details class="full-results">
+        <summary>All nine methods and four metrics</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable benchmark table">
+          <table>
+            <caption>Values shown as seen / withheld</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Violation-free goals</th><th scope="col">Unsafe missions</th><th scope="col">Capped mean time (s)</th><th scope="col">Shaft work (kJ/goal)</th></tr></thead>
+            <tbody><tr><th scope="row">OMR-B</th><td>48 / 48</td><td>0 / 0</td><td>56.2 / 55.9</td><td>9.37 / 9.23</td></tr>
+<tr><th scope="row">Matched Reactive</th><td>44 / 47</td><td>1 / 0</td><td>63.7 / 56.6</td><td>9.77 / 9.15</td></tr>
+<tr><th scope="row">Independent Nav2</th><td>35 / 40</td><td>12 / 9</td><td>77.5 / 66.1</td><td>8.88 / 7.94</td></tr>
+<tr><th scope="row">Nav2 with shared belief</th><td>12 / 13</td><td>3 / 0</td><td>128.0 / 125.8</td><td>15.86 / 15.46</td></tr>
+<tr><th scope="row">EVORA*</th><td>33 / 39</td><td>18 / 11</td><td>79.3 / 66.2</td><td>11.85 / 10.03</td></tr>
+<tr><th scope="row">STEP*</th><td>33 / 37</td><td>17 / 14</td><td>80.9 / 72.1</td><td>12.17 / 10.87</td></tr>
+<tr><th scope="row">TravSUITE*</th><td>32 / 38</td><td>19 / 13</td><td>83.2 / 69.3</td><td>12.91 / 10.47</td></tr>
+<tr><th scope="row">WayFAST*</th><td>32 / 37</td><td>16 / 12</td><td>83.7 / 72.7</td><td>12.96 / 12.19</td></tr>
+<tr><th scope="row">SALON*</th><td>32 / 38</td><td>19 / 13</td><td>82.9 / 71.2</td><td>11.94 / 10.68</td></tr></tbody>
+          </table>
+        </div>
+        <p class="caption">Asterisks indicate reduced project implementations inspired by published methods. Shaft work includes positive work from all attempts divided by the number of violation-free goals. Each bank spans three world blocks. A violation-free goal requires arrival within 160 s and zero critical center-cell samples, with no rollover or off-map failure. See <a href="assets/omr-paper.pdf#page=5">paper §V–VI</a>.</p>
+      </details>
+    </div>
+  </section>
+  <section id="demos" class="section tinted" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div class="section-heading"><p class="kicker">Recorded simulation</p><h2 id="demo-title">Watch the rover and its route</h2></div>
+      <div class="demos">
+        <figure>
+          <video controls playsinline preload="none" poster="assets/media/camera-poster.webp" width="1280" height="720" aria-label="PyBullet chase and onboard views"><source src="assets/media/simulator.mp4" type="video/mp4"><a href="assets/media/simulator.mp4">Open the simulator clip</a></video>
+          <figcaption><h3>Chase and onboard views</h3><p>See what the simulated rover sees as it crosses sandy terrain.</p></figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="assets/media/comparison-poster.webp" width="1280" height="720" aria-label="OMR and Nav2 recorded trajectory replay"><source src="assets/media/comparison.mp4" type="video/mp4"><a href="assets/media/comparison.mp4">Open the trajectory replay</a></video>
+          <figcaption><h3>OMR and Nav2 on the same patch</h3><p>In this archived visible-patch example, Nav2 stalls and OMR reaches the goal with a recorded violation.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section id="method" class="section" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="section-heading"><p class="kicker">How OMR works</p><h2 id="method-title">Monitor. Revert. Revise.</h2></div>
+      <div class="method-grid">
+        <article><h3>Monitor the committed route</h3><p>Compare wheel slip, attitude, and map cost with the predictions that justified the current route.</p></article>
+        <article><h3>Check the available routes</h3><p>Compare continuing, replanning from the current pose, and returning to a previously reached waypoint with a feasible onward path. Hold if no motion is admissible.</p></article>
+        <article><h3>Restore motion locally</h3><p>A shared mobility guard can make bounded retreats while the supervisor evaluates route choices.</p></article>
+      </div>
+      <figure class="architecture">
+        <a href="assets/media/architecture.webp" target="_blank" rel="noopener"><img src="assets/media/architecture.webp" alt="OMR architecture linking sensing, terrain mapping, monitoring, route selection, tracking, and simulation" loading="lazy" width="1400" height="582"></a>
+        <figcaption>Signals flow from sensing and terrain belief to route choice and guarded tracking. Select the diagram to enlarge it.</figcaption>
+      </figure>
+      <div class="evidence">
+        <article>
+          <a href="assets/media/scout-profile.webp" target="_blank" rel="noopener"><img src="assets/media/scout-profile.webp" alt="Overlaid scout trajectories and qualified slip observations, with the halted scout marked" loading="lazy" width="1680" height="887"></a>
+          <h3>Profiling a route with repeated scouting</h3><p>Four scout attempts in one concealed-sand world show where slip was sampled. One scout halted. Qualifying follow-up deliveries took 66.8 s with cleared memory and 42.4 s with retained memory. These times cover delivery only.</p>
+        </article>
+        <article>
+          <a href="assets/media/recovery.webp" target="_blank" rel="noopener"><img src="assets/media/recovery.webp" alt="Recorded route showing three local retreats and a forward detour south of the severe-sand patch" loading="lazy" width="747" height="489"></a>
+          <h3>Local recovery in severe sand</h3><p>Three short retreats restored motion before a forward detour reached the goal in 70.9 s with zero recorded critical violations. The separate strategic-return test did not activate a return.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="materials" class="section materials" aria-labelledby="material-title">
+    <div class="wrap">
+      <div class="section-heading"><p class="kicker">Research materials</p><h2 id="material-title">Paper and presentation</h2></div>
+      <div class="document-tabs" role="group" aria-label="Document">
+        <button type="button" data-document="paper" aria-pressed="true">Course paper</button>
+        <button type="button" data-document="slides" aria-pressed="false">Presentation</button>
+      </div>
+      <div class="reader">
+        <div class="reader-bar">
+          <strong id="reader-title">IEEE-format course paper</strong>
+          <div id="reader-files" class="reader-links"><a href="assets/omr-paper.pdf" target="_blank" rel="noopener">Open PDF</a><a href="assets/omr-paper.pdf" download>Download PDF</a></div>
+          <div class="pagination" role="group" aria-label="Page navigation">
+            <button type="button" id="prev" aria-label="Previous page" disabled>←</button>
+            <output id="page-status" aria-live="polite">1 / 8</output>
+            <button type="button" id="next" aria-label="Next page">→</button>
+            <button type="button" id="zoom" aria-pressed="false">Zoom</button>
+          </div>
+        </div>
+        <div class="document-stage" id="document-stage" tabindex="0" aria-label="Document preview. Use the arrow keys to change pages.">
+          <img id="doc-image" src="assets/paper/01.webp" alt="Course paper, page 1 of 8" width="1300" height="1683" loading="lazy">
+        </div>
+      </div>
+      <noscript><p><a href="assets/omr-paper.pdf">Open the paper</a> · <a href="assets/omr-slides.pdf">Open presentation PDF</a> · <a href="assets/omr-slides.pptx" download>Download PowerPoint</a></p></noscript>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner"><div><strong>OMR</strong><p>Online Monitoring, Reverting and Revising · Khalifa University</p></div><div class="footer-links"><a id="code-link" hidden>Code repository</a><a href="#main">Back to top ↑</a></div></div>
+</footer>
+</body>
+</html>
