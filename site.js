@@ -1,7 +1,7 @@
 'use strict';
 
 // Optional: add the full HTTPS GitHub URL if you want to list the code repository.
-const codeRepository = '';
+const codeRepository = 'https://github.com/UboidStrata/OMR.git';
 
 const banks = [
   {
