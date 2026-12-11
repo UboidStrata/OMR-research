@@ -7,6 +7,7 @@
   <title>OMR | Slip-aware desert navigation</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="site.js"></script>
+<link rel="stylesheet" href="media.css"><script defer src="media.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -14,7 +15,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="#" aria-label="OMR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>OMR</a>
     <nav aria-label="Main navigation">
-      <a href="#results">Results</a><a href="#demos">Demos</a><a href="#method">Method</a><a href="#materials">Paper &amp; slides</a>
+      <a href="#results">Results</a><a href="#demos">Demos</a><a href="#method">Method</a><a href="research-updates/">Research updates</a><a href="#materials">Paper &amp; slides</a>
     </nav>
   </div>
 </header>
@@ -53,16 +54,22 @@
             <button type="button" data-bank="0" aria-pressed="false">Seen</button>
           </div>
         </div>
-        <ul class="chart" aria-label="Highlighted benchmark comparison">
-          <li><span>OMR-B</span><div class="track"><div class="bar omr" style="width:94.12%"></div></div><strong>48 / 51</strong></li>
-          <li><span>Matched Reactive</span><div class="track"><div class="bar" style="width:92.16%"></div></div><strong>47 / 51</strong></li>
-          <li><span>Independent Nav2</span><div class="track"><div class="bar" style="width:78.43%"></div></div><strong>40 / 51</strong></li>
+        <ul class="chart" aria-label="Violation-free goals for all nine methods" aria-live="polite">
+          <li data-seen="48" data-withheld="48"><span>OMR-B</span><div class="track" aria-hidden="true"><div class="bar omr" style="width:94.12%"></div></div><strong>48 / 51</strong></li>
+          <li data-seen="44" data-withheld="47"><span>Matched Reactive</span><div class="track" aria-hidden="true"><div class="bar" style="width:92.16%"></div></div><strong>47 / 51</strong></li>
+          <li data-seen="35" data-withheld="40"><span>Independent Nav2</span><div class="track" aria-hidden="true"><div class="bar" style="width:78.43%"></div></div><strong>40 / 51</strong></li>
+          <li data-seen="12" data-withheld="13"><span>Nav2 with shared belief</span><div class="track" aria-hidden="true"><div class="bar" style="width:25.49%"></div></div><strong>13 / 51</strong></li>
+          <li data-seen="33" data-withheld="39"><span>EVORA*</span><div class="track" aria-hidden="true"><div class="bar" style="width:76.47%"></div></div><strong>39 / 51</strong></li>
+          <li data-seen="33" data-withheld="37"><span>STEP*</span><div class="track" aria-hidden="true"><div class="bar" style="width:72.55%"></div></div><strong>37 / 51</strong></li>
+          <li data-seen="32" data-withheld="38"><span>TravSUITE*</span><div class="track" aria-hidden="true"><div class="bar" style="width:74.51%"></div></div><strong>38 / 51</strong></li>
+          <li data-seen="32" data-withheld="37"><span>WayFAST*</span><div class="track" aria-hidden="true"><div class="bar" style="width:72.55%"></div></div><strong>37 / 51</strong></li>
+          <li data-seen="32" data-withheld="38"><span>SALON*</span><div class="track" aria-hidden="true"><div class="bar" style="width:74.51%"></div></div><strong>38 / 51</strong></li>
         </ul>
       </div>
       <p class="caption" id="bank-note" aria-live="polite">On the withheld bank, OMR-B averaged 55.9 s with failures capped at 160 s, compared with 66.1 s for independent Nav2. Nav2 used less shaft work per violation-free goal (7.94 vs. 9.23 kJ).</p>
-      <details class="full-results">
-        <summary>All nine methods and four metrics</summary>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable benchmark table">
+      <section class="full-results" aria-labelledby="all-metrics">
+        <h3 id="all-metrics">All four benchmark metrics</h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark metrics for seen and withheld missions">
           <table>
             <caption>Values shown as seen / withheld</caption>
             <thead><tr><th scope="col">Method</th><th scope="col">Violation-free goals</th><th scope="col">Unsafe missions</th><th scope="col">Capped mean time (s)</th><th scope="col">Shaft work (kJ/goal)</th></tr></thead>
@@ -78,7 +85,16 @@
           </table>
         </div>
         <p class="caption">Asterisks indicate reduced project implementations inspired by published methods. Shaft work includes positive work from all attempts divided by the number of violation-free goals. Each bank spans three world blocks. A violation-free goal requires arrival within 160 s and zero critical center-cell samples, with no rollover or off-map failure. See <a href="assets/omr-paper.pdf#page=5">paper §V–VI</a>.</p>
-      </details>
+      </section>
+      <section class="followup" aria-labelledby="followup-title">
+        <h3 id="followup-title">Navigation and learning on larger terrain</h3>
+        <div class="highlights">
+          <article><strong>45<span>/60</span></strong><h3>Safe goals on enlarged maps</h3><p>One crossing mission per map across five levels. <a href="research-updates/terrain/">Explore the terrain bank</a>.</p></article>
+          <article><strong>20<span>/24</span></strong><h3>Safe goals for each OMR profile</h3><p>Independent speed-matched Nav2 finished 16/24 on the same Level 3–4 bank. <a href="research-updates/benchmarks/">See metrics and replays</a>.</p></article>
+          <article><strong>10<span>/12</span></strong><h3>Safe Level 5 held-out missions</h3><p>All 12 used guarded online fallback with retained memory. <a href="research-updates/level5/">Inspect coverage and outcomes</a>.</p></article>
+        </div>
+        <ul class="research-links"><li><a href="research-updates/roaming/">Persistent terrain maps and Level 4 route reuse</a></li><li><a href="research-updates/mobility/">Traction experiments and short-horizon forecasting</a></li><li><a href="research-updates/gallery/">Recorded navigation and exploration</a></li></ul>
+      </section>
     </div>
   </section>
   <section id="demos" class="section tinted" aria-labelledby="demo-title">
@@ -86,12 +102,12 @@
       <div class="section-heading"><p class="kicker">Recorded simulation</p><h2 id="demo-title">Watch the rover and its route</h2></div>
       <div class="demos">
         <figure>
-          <video controls playsinline preload="none" poster="assets/media/camera-poster.webp" width="1280" height="720" aria-label="PyBullet chase and onboard views"><source src="assets/media/simulator.mp4" type="video/mp4"><a href="assets/media/simulator.mp4">Open the simulator clip</a></video>
+          <a class="video-facade" href="assets/media/simulator.mp4" data-video-src="assets/media/simulator.mp4" data-poster="assets/media/camera-poster.webp" data-video-title="PyBullet chase and onboard views" aria-label="Play video: PyBullet chase and onboard views" style="aspect-ratio:1280/720"><img src="assets/media/camera-poster.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="video-label">Play video</span></a>
           <figcaption><h3>Chase and onboard views</h3><p>See what the simulated rover sees as it crosses sandy terrain.</p></figcaption>
         </figure>
         <figure>
-          <video controls playsinline preload="none" poster="assets/media/comparison-poster.webp" width="1280" height="720" aria-label="OMR and Nav2 recorded trajectory replay"><source src="assets/media/comparison.mp4" type="video/mp4"><a href="assets/media/comparison.mp4">Open the trajectory replay</a></video>
-          <figcaption><h3>OMR and Nav2 on the same patch</h3><p>In this archived visible-patch example, Nav2 stalls and OMR reaches the goal with a recorded violation.</p></figcaption>
+          <a class="video-facade" href="assets/media/comparison.mp4" data-video-src="assets/media/comparison.mp4" data-poster="assets/media/comparison-poster.webp" data-video-title="OMR and Nav2 recorded trajectory replay" aria-label="Play video: OMR and Nav2 recorded trajectory replay" style="aspect-ratio:1280/720"><img src="assets/media/comparison-poster.webp" alt="" loading="lazy" decoding="async" width="1280" height="720"><span class="video-label">Play video</span></a>
+          <figcaption><h3>OMR and Nav2 on the same patch</h3><p>In this visible-patch example, Nav2 stalls and OMR reaches the goal with a recorded violation.</p></figcaption>
         </figure>
       </div>
     </div>
@@ -110,8 +126,8 @@
       </figure>
       <div class="evidence">
         <article>
-          <a href="assets/media/scout-profile.webp" target="_blank" rel="noopener"><img src="assets/media/scout-profile.webp" alt="Overlaid scout trajectories and qualified slip observations, with the halted scout marked" loading="lazy" width="1680" height="887"></a>
-          <h3>Profiling a route with repeated scouting</h3><p>Four scout attempts in one concealed-sand world show where slip was sampled. One scout halted. Qualifying follow-up deliveries took 66.8 s with cleared memory and 42.4 s with retained memory. These times cover delivery only.</p>
+          <a href="assets/media/four-pass-profile.webp" target="_blank" rel="noopener"><img src="assets/media/four-pass-profile.webp" alt="Four simulated passes with measured slip locations, linked to cumulative distance and positive wheel work" loading="lazy" width="1555" height="880"></a>
+          <h3>Four-pass terrain profiling</h3><p>The rover completed all four passes on one concealed-sand map, traveling 251.70 m in 191.2 s with 33.98 kJ of positive wheel shaft work. It measured traction in 379 distinct cells, recorded zero critical ticks and completed one physical retreat.</p>
         </article>
         <article>
           <a href="assets/media/recovery.webp" target="_blank" rel="noopener"><img src="assets/media/recovery.webp" alt="Recorded route showing three local retreats and a forward detour south of the severe-sand patch" loading="lazy" width="747" height="489"></a>

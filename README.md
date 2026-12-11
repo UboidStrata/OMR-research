@@ -14,9 +14,9 @@ Open <http://127.0.0.1:8000/>. Use Ctrl+C in the terminal to stop the server.
 
 ## Publish on GitHub Pages
 
-1. Review the paper, slide files, and videos for public release. The PowerPoint includes the speaker notes and its two video clips. The paper download is the IEEE-format course manuscript.
+1. The site includes the eight-page course manuscript, the 27-slide presentation and the supporting experiment data. The PowerPoint includes ten embedded videos. The website also plays selected recordings on demand.
 2. Create a separate **public** repository, for example `omr-research`. Your existing OMR code repository can stay private.
-3. Push the contents of this directory to the `main` branch. Keep `index.html`, `.nojekyll`, `styles.css`, `site.js`, and `assets/` together at the repository root. The commands below are for a new, empty repository. Replace `YOUR-GITHUB-USERNAME` with your actual account or organization, and change `omr-research` if you use a different repository name.
+3. Push the contents of this directory to the `main` branch. Keep `index.html`, `.nojekyll`, `styles.css`, `site.js`, `media.css`, `media.js`, `assets/` and `research-updates/` together at the repository root. The commands below are for a new, empty repository. Replace `YOUR-GITHUB-USERNAME` with your actual account or organization, and change `omr-research` if you use a different repository name.
 
 ```bash
 git init -b main
@@ -33,11 +33,11 @@ git push -u origin main
 
 ## Maintain the site
 
-- Edit text, links, highlights, and the full benchmark table in `index.html`. Update the three highlighted methods in `site.js` if the benchmark changes. The archived source numbers are also in `assets/benchmark.json`.
+- Edit text, links, highlights, and the full benchmark table in `index.html`. The benchmark values in `assets/benchmark.json` support the homepage comparison.
 - To link the private or public code repository, set `codeRepository` in `site.js` to its full GitHub URL. Visitors still need GitHub access to open a private repo.
 - The article PDF is `assets/omr-paper.pdf`. The slides are `assets/omr-slides.pdf` and `assets/omr-slides.pptx`. The browser-native Open PDF links provide selectable text. The in-page viewers use locally rendered WebP files so they also work in mobile browsers that do not embed PDFs.
-- When replacing a document, update both the download and its numbered previews. The preview filenames are `assets/paper/01.webp` through `08.webp` and `assets/slides/01.webp` through `15.webp`. If page counts or slide titles change, update the `documents` and `slideTitles` constants and the initial paper state in `index.html`. The `tools/render_pages.py` helper takes the two PDFs and regenerates the previews using PyMuPDF and Pillow.
-- The cover rover art is an illustration from the project deck. The MP4s are simulation clips from the presentation. The results summarize the reported course-paper and project experiments.
+- When replacing a document, update both the download and its numbered previews. The preview filenames are `assets/paper/01.webp` through `08.webp` and `assets/slides/01.webp` through `27.webp`. If page counts or slide titles change, update the `documents` and `slideTitles` constants and the initial paper state in `index.html`. The `tools/render_pages.py` helper takes the two PDFs and regenerates the previews using PyMuPDF and Pillow.
+- The cover rover art is an illustration from the project deck. The MP4s are recorded simulation clips. Pages show lightweight posters and request video on Play. The results summarize the reported course-paper and project experiments.
 
 ## Design references
 

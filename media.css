@@ -1,0 +1,44 @@
+.video-facade {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #142b26;
+  border-radius: .5rem;
+  color: #fff;
+  text-decoration: none;
+}
+.video-facade > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.video-facade .video-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: .48rem .88rem;
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 2rem;
+  color: #fff;
+  background: rgba(14, 37, 30, .94);
+  font: 700 .9rem/1.25 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.video-facade:is(:hover, :focus-visible) .video-label {
+  background: #27604e;
+  text-decoration: underline;
+}
+.video-facade:focus-visible, .video-player:focus-visible {
+  outline: 3px solid #27604e;
+  outline-offset: 3px;
+}
+.video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #142b26;
+  border-radius: .5rem;
+}

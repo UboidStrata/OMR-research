@@ -1,0 +1,5 @@
+map,mode,safe,elapsed_s,critical_ticks,reverse_ticks
+L4_03,ordinary,True,50.6,0,64
+L4_03,frozen learned,True,37.5,0,0
+L4_12,ordinary,False,99.5,389,151
+L4_12,frozen learned,True,48.0,0,0
