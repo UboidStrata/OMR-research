@@ -15,7 +15,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="#" aria-label="OMR home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>OMR</a>
     <nav aria-label="Main navigation">
-      <a href="#results">Results</a><a href="#demos">Demos</a><a href="#method">Method</a><a href="research-updates/">Research updates</a><a href="#materials">Paper &amp; slides</a>
+      <a href="#results">Results</a><a href="#demos">Demos</a><a href="#method">Method</a><a href="#new-work">Maps &amp; replays</a><a href="#materials">Paper &amp; slides</a>
     </nav>
   </div>
 </header>
@@ -29,13 +29,78 @@
         <p class="byline">Ali Al-Behadili, Tasneem Ahmad, and Mohammed Alameri</p>
         <div class="actions">
           <a class="button primary" href="#materials">Read the paper <span aria-hidden="true"> →</span></a>
-          <a class="button secondary" href="#demos">Watch the demos <span aria-hidden="true"> →</span></a>
+          <a class="button secondary" href="#new-work">Explore maps and replays <span aria-hidden="true"> →</span></a>
         </div>
       </div>
       <figure class="hero-image">
         <img src="assets/media/rover.webp" alt="Concept illustration of a wheeled rover on a sandy desert track" width="1672" height="941" fetchpriority="high">
         <figcaption>Desert rover concept <span>Experiments in PyBullet</span></figcaption>
       </figure>
+    </div>
+  </section>
+  <section id="new-work" class="section showcase" aria-labelledby="showcase-title">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="showcase-title">Navigation on larger terrain</h2>
+      </div>
+      <div class="demos showcase-replays">
+        <figure>
+          <a class="video-facade" href="research-updates/assets/videos/L4_06_OMR_B_vs_Nav2.mp4" data-video-src="research-updates/assets/videos/L4_06_OMR_B_vs_Nav2.mp4" data-poster="assets/video-posters/L4_06_OMR_B_vs_Nav2.webp" data-video-title="Level 4 matched OMR-B and Nav2 replay" aria-label="Play the Level 4 OMR-B and Nav2 comparison">
+            <img src="assets/video-posters/L4_06_OMR_B_vs_Nav2.webp" alt="" loading="lazy" decoding="async" width="480" height="226">
+            <span class="video-label">Play comparison</span>
+          </a>
+          <figcaption>
+            <h3>Level 4 · OMR-B and Nav2 on the same map</h3>
+            <p>Both methods reach the goal safely in this matched replay. OMR-B arrives first.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="video-facade" href="research-updates/assets/videos/L5_02_roaming_and_heldout.mp4" data-video-src="research-updates/assets/videos/L5_02_roaming_and_heldout.mp4" data-poster="assets/video-posters/L5_02_exploration.webp" data-video-title="Level 5 exploration and held-out mission replay" aria-label="Play Level 5 exploration and the held-out mission">
+            <img src="assets/video-posters/L5_02_exploration.webp" alt="" loading="lazy" decoding="async" width="720" height="406">
+            <span class="video-label">Play exploration</span>
+          </a>
+          <figcaption>
+            <h3>Level 5 · Building a map from experience</h3>
+            <p>Five exploration runs build the terrain map. The rover then navigates to a new goal using retained observations and online planning.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="profiling" aria-labelledby="profile-title">
+        <div class="profiling-heading">
+          <h3 id="profile-title">Four passes over concealed sand</h3>
+          <p>One continuous run covered 251.70 m in 191.2 s using 33.98 kJ of positive wheel shaft work. Markers link pass changes (T1–T3), the retreat (R) and bypasses (B1–B2) across both plots.</p>
+        </div>
+        <div class="profiling-plots">
+          <figure>
+            <a href="assets/media/four-pass-routes.webp" aria-label="Open a larger view of the four driven routes"><img src="assets/media/four-pass-routes.webp" alt="Four color-coded driven routes across concealed sand, with measured slip and markers for turns, retreat and bypasses." loading="lazy" decoding="async" width="1260" height="853"></a>
+            <figcaption>Driven routes and measured slip</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/media/four-pass-work.webp" aria-label="Open a larger view of the distance and work plot"><img src="assets/media/four-pass-work.webp" alt="Total distance and positive wheel shaft work plotted against time on separate axes, with the same event labels as the route map." loading="lazy" decoding="async" width="1260" height="723"></a>
+            <figcaption>Cumulative distance and wheel work</figcaption>
+          </figure>
+        </div>
+        <a class="showcase-link" href="research-updates/assets/data/four-pass-trajectory.csv" download>Download trajectory and work data <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="showcase-materials" aria-labelledby="showcase-materials-title">
+        <a class="terrain-preview" href="research-updates/terrain/">
+          <img src="assets/media/five-terrain-levels.webp" alt="" loading="lazy" decoding="async" width="1440" height="346">
+          <span>Explore all five terrain levels <span aria-hidden="true">→</span></span>
+        </a>
+        <div>
+          <h3 id="showcase-materials-title">Results, replays and data</h3>
+          <ul class="showcase-links">
+            <li><a href="research-updates/benchmarks/">Matched navigation results</a></li>
+            <li><a href="research-updates/roaming/">Level 4 roaming and route reuse</a></li>
+            <li><a href="research-updates/level5/">Level 5 coverage and outcomes</a></li>
+            <li><a href="research-updates/mobility/">Traction and mobility experiments</a></li>
+            <li><a href="research-updates/gallery/">All video replays</a></li>
+            <li><a href="research-updates/resources/">Research downloads</a></li>
+          </ul>
+        </div>
+      </section>
     </div>
   </section>
   <section id="results" class="section" aria-labelledby="result-title">
@@ -86,15 +151,6 @@
         </div>
         <p class="caption">Asterisks indicate reduced project implementations inspired by published methods. Shaft work includes positive work from all attempts divided by the number of violation-free goals. Each bank spans three world blocks. A violation-free goal requires arrival within 160 s and zero critical center-cell samples, with no rollover or off-map failure. See <a href="assets/omr-paper.pdf#page=5">paper §V–VI</a>.</p>
       </section>
-      <section class="followup" aria-labelledby="followup-title">
-        <h3 id="followup-title">Navigation and learning on larger terrain</h3>
-        <div class="highlights">
-          <article><strong>45<span>/60</span></strong><h3>Safe goals on enlarged maps</h3><p>One crossing mission per map across five levels. <a href="research-updates/terrain/">Explore the terrain bank</a>.</p></article>
-          <article><strong>20<span>/24</span></strong><h3>Safe goals for each OMR profile</h3><p>Independent speed-matched Nav2 finished 16/24 on the same Level 3–4 bank. <a href="research-updates/benchmarks/">See metrics and replays</a>.</p></article>
-          <article><strong>10<span>/12</span></strong><h3>Safe Level 5 held-out missions</h3><p>All 12 used guarded online fallback with retained memory. <a href="research-updates/level5/">Inspect coverage and outcomes</a>.</p></article>
-        </div>
-        <ul class="research-links"><li><a href="research-updates/roaming/">Persistent terrain maps and Level 4 route reuse</a></li><li><a href="research-updates/mobility/">Traction experiments and short-horizon forecasting</a></li><li><a href="research-updates/gallery/">Recorded navigation and exploration</a></li></ul>
-      </section>
     </div>
   </section>
   <section id="demos" class="section tinted" aria-labelledby="demo-title">
@@ -125,10 +181,6 @@
         <figcaption>Signals flow from sensing and terrain belief to route choice and guarded tracking. Select the diagram to enlarge it.</figcaption>
       </figure>
       <div class="evidence">
-        <article>
-          <a href="assets/media/four-pass-profile.webp" target="_blank" rel="noopener"><img src="assets/media/four-pass-profile.webp" alt="Four simulated passes with measured slip locations, linked to cumulative distance and positive wheel work" loading="lazy" width="1555" height="880"></a>
-          <h3>Four-pass terrain profiling</h3><p>The rover completed all four passes on one concealed-sand map, traveling 251.70 m in 191.2 s with 33.98 kJ of positive wheel shaft work. It measured traction in 379 distinct cells, recorded zero critical ticks and completed one physical retreat.</p>
-        </article>
         <article>
           <a href="assets/media/recovery.webp" target="_blank" rel="noopener"><img src="assets/media/recovery.webp" alt="Recorded route showing three local retreats and a forward detour south of the severe-sand patch" loading="lazy" width="747" height="489"></a>
           <h3>Local recovery in severe sand</h3><p>Three short retreats restored motion before a forward detour reached the goal in 70.9 s with zero recorded critical violations. The separate strategic-return test did not activate a return.</p>
